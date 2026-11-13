@@ -50,6 +50,8 @@ public final class PomodoroTimer {
     @ObservationIgnored public var onStateChange: ((EngineState) -> Void)?
     /// New interval settings for the other devices (docs/SYNC.md, Interval settings).
     @ObservationIgnored public var onIntervalsChange: ((IntervalSettings, Date) -> Void)?
+    /// A work interval ended here, ran out or finished early: its length, ending now.
+    @ObservationIgnored public var onWorkFinished: ((DateInterval) -> Void)?
 
     @ObservationIgnored private var engine: PomodoroEngine
     @ObservationIgnored private let alerts: TimerAlerts
@@ -117,7 +119,11 @@ public final class PomodoroTimer {
 
     public func skip() {
         engine.rollOverDay(EngineState.day(of: Date()))
-        ring(engine.skip(), late: false)
+        let before = engine.state
+        let now = Date()
+        let events = engine.skip(now: now)
+        ring(events, late: false)
+        reportWork(events, before: before, now: now)
         publish()
     }
 
@@ -146,8 +152,12 @@ public final class PomodoroTimer {
                 events += engine.update(now: endsAt)
             }
         }
-        events += engine.update(now: now)
+        let before = engine.state
+        let current = engine.update(now: now)
+        events += current
         ring(events, late: late)
+        // Only what ended with the app running: intervals caught up after a close rang without it.
+        if !late { reportWork(current, before: before, now: now) }
         publish()
     }
 
@@ -209,6 +219,11 @@ public final class PomodoroTimer {
             }
             alerts.finished(finished, next: engine.phase, settings: settings)
         }
+    }
+
+    private func reportWork(_ events: [EngineEvent], before: EngineState, now: Date) {
+        guard events.contains(.phaseFinished(.work)) else { return }
+        onWorkFinished?(DateInterval(start: now.addingTimeInterval(-before.phaseDuration), end: now))
     }
 
     /// The screen gets every tick. What is saved and what the alerts show

@@ -37,6 +37,8 @@ struct SettingsScreen: View {
                 .padding(.vertical, metrics.rowSpacing)
         } devices: {
             devices
+        } experimental: {
+            EmptyView()
         }
         .navigationTitle("Settings")
         .navigationBarTitleDisplayMode(.inline)

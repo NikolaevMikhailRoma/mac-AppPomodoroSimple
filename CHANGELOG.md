@@ -4,6 +4,9 @@ All notable changes, newest first. The format follows [Keep a Changelog](https:/
 
 ## [0.3.2] — 2026-11-13
 
+### Added
+- Mac, experimental: each finished work interval can become a Google Calendar event, with your title and colour, in **Settings → Experimental**. It runs Claude Code (`claude -p`) with its Google Calendar connector, so it needs Claude Code installed, signed in and connected to Google Calendar. Nothing is stored: the last result is shown until the app quits, and Claude Code keeps no session.
+
 ### Fixed
 - Mac: letting go of the volume slider plays the sound every time, even while the previous one still plays.
 

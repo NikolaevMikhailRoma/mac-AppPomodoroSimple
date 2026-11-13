@@ -11,7 +11,7 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
     private weak var sync: SyncServer?
     private let onClose: () -> Void
 
-    init(timer: PomodoroTimer, loginItem: LoginItem, config: AppConfig, sync: SyncServer? = nil,
+    init(timer: PomodoroTimer, loginItem: LoginItem, config: AppConfig, calendar: CalendarExport, sync: SyncServer? = nil,
          tab: SettingsTab = .general, onClose: @escaping () -> Void = {}) {
         self.loginItem = loginItem
         self.sync = sync
@@ -37,6 +37,8 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
                 EmptyView()
             } devices: {
                 if let sync { DevicesTab(sync: sync, metrics: metrics) }
+            } experimental: {
+                ExperimentalTab(export: calendar, timer: timer, metrics: metrics)
             }
             .frame(width: metrics.width, height: metrics.height)
         )

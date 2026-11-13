@@ -3,7 +3,7 @@ import PomodoroCore
 import SwiftUI
 
 public enum SettingsTab: CaseIterable, Identifiable, Sendable {
-    case general, intervals, sounds, devices
+    case general, intervals, sounds, devices, experimental
 
     public var id: Self { self }
 
@@ -19,20 +19,22 @@ public enum SettingsTab: CaseIterable, Identifiable, Sendable {
         case .intervals: return "Intervals"
         case .sounds: return short ? "Sounds" : "Notifications & Sounds"
         case .devices: return "Devices"
+        case .experimental: return "Experimental"
         }
     }
 }
 
 /// The settings window: tabs across the top edge of a box, form rows inside.
 /// The same on the Mac and the phone; what only one of them has comes in
-/// through `general`, `soundNotes` and `devices`.
-public struct SettingsView<General: View, SoundNotes: View, Devices: View>: View {
+/// through `general`, `soundNotes`, `devices` and `experimental` (the Mac only).
+public struct SettingsView<General: View, SoundNotes: View, Devices: View, Experimental: View>: View {
     @Binding var settings: PomodoroCore.Settings
     let sound: SoundOutput
     let config: AppConfig
     let general: General
     let soundNotes: SoundNotes
     let devices: Devices
+    let experimental: Experimental
 
     @State private var tab: SettingsTab
 
@@ -43,7 +45,8 @@ public struct SettingsView<General: View, SoundNotes: View, Devices: View>: View
         tab: SettingsTab = .general,
         @ViewBuilder general: () -> General,
         @ViewBuilder soundNotes: () -> SoundNotes,
-        @ViewBuilder devices: () -> Devices
+        @ViewBuilder devices: () -> Devices,
+        @ViewBuilder experimental: () -> Experimental
     ) {
         _settings = settings
         self.sound = sound
@@ -51,10 +54,14 @@ public struct SettingsView<General: View, SoundNotes: View, Devices: View>: View
         self.general = general()
         self.soundNotes = soundNotes()
         self.devices = devices()
+        self.experimental = experimental()
         _tab = State(initialValue: tab)
     }
 
     private var metrics: SettingsWindowConfig { config.settingsMetrics }
+
+    /// Experimental runs Claude Code, which only the Mac has.
+    private var tabs: [SettingsTab] { SettingsTab.allCases.filter { $0 != .experimental || !AppConfig.onPhone } }
 
     public var body: some View {
         ZStack(alignment: .top) {
@@ -73,7 +80,7 @@ public struct SettingsView<General: View, SoundNotes: View, Devices: View>: View
 
     private func tabBar(short: Bool) -> some View {
         HStack(spacing: 0) {
-            ForEach(Array(SettingsTab.allCases.enumerated()), id: \.element) { index, item in
+            ForEach(Array(tabs.enumerated()), id: \.element) { index, item in
                 if index > 0 {
                     Rectangle()
                         .fill(Color(hex: metrics.tabDivider))
@@ -149,6 +156,7 @@ public struct SettingsView<General: View, SoundNotes: View, Devices: View>: View
         case .intervals: IntervalsTab(settings: $settings, config: config)
         case .sounds: SoundsTab(settings: $settings, sound: sound, metrics: metrics) { soundNotes }
         case .devices: devices
+        case .experimental: experimental
         }
     }
 }

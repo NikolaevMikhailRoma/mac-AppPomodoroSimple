@@ -23,6 +23,7 @@ public struct AppConfig: Codable, Equatable, Sendable {
     public var dial = DialConfig()
     /// Durations for the first launch, until the user changes them in settings.
     public var intervals = IntervalSettings()
+    public var claudeCalendar = ClaudeCalendarConfig()
 
     public init() {}
 

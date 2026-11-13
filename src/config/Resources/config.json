@@ -82,6 +82,7 @@
     "fieldWidth": 48,
     "stepperSpacing": 6,
     "sliderWidth": 200,
+    "textFieldWidth": 200,
     "sectionTopPadding": 22,
     "sectionBottomPadding": 12,
     "tabBarHeight": 22,
@@ -130,5 +131,14 @@
     "shortBreakMinutes": 5,
     "longBreakMinutes": 15,
     "longBreakAfter": 4
+  },
+
+  "claudeCalendar": {
+    "claudePath": "~/.local/bin/claude",
+    "model": "haiku",
+    "allowedTools": "mcp__claude_ai_Google_Calendar",
+    "timeoutSeconds": 120,
+    "title": "Pomodoro",
+    "color": "sage"
   }
 }

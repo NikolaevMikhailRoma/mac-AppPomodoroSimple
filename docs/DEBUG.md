@@ -23,12 +23,14 @@ The timer state holds the counters: `completedToday` (Today) and `sinceLongBreak
 
 | What | Where |
 |---|---|
-| Settings, paired phones | `~/Library/Preferences/com.nikolaev.pomodoro.plist`: `Settings`, `SyncDevices`, `SyncMacId` |
+| Settings, paired phones | `~/Library/Preferences/com.nikolaev.pomodoro.plist`: `Settings`, `SyncDevices`, `SyncMacId`, `CalendarExport` (Experimental tab) |
 | Phones' keys | login Keychain: service `com.nikolaev.pomodoro.sync`, account = the phone's id |
 | Timer and counters | memory only: a restart starts from zero, unless a paired phone sends its state |
+| Last Google Calendar result, Claude sign-in end | memory only; `claude -p` runs with `--no-session-persistence` |
 
 `defaults read com.nikolaev.pomodoro`. A debug build (`.build/debug/Pomodoro`) keeps
-its own settings under `Pomodoro`; `--pair` prints the pairing link.
+its own settings under `Pomodoro`; `--pair` prints the pairing link; `--calendar-test` sends
+the Experimental tab's test event (a real one), prints the result and quits.
 
 ### iPhone
 

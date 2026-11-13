@@ -22,6 +22,8 @@ public struct SettingsWindowConfig: Codable, Equatable, Sendable {
     /// The gap between the field, the stepper and the unit label.
     public var stepperSpacing = 6.0
     public var sliderWidth = 200.0
+    /// The width of a text field, such as the event title.
+    public var textFieldWidth = 200.0
     public var sectionTopPadding = 22.0
     public var sectionBottomPadding = 12.0
     public var tabBarHeight = 22.0
