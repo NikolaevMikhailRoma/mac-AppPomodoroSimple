@@ -2,6 +2,14 @@
 
 All notable changes, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.3.2] — 2026-11-13
+
+### Fixed
+- Mac: letting go of the volume slider plays the sound every time, even while the previous one still plays.
+
+### Known issues
+- Mac, after an update: when a paired phone first connects after the app starts, macOS asks for the login keychain password, sometimes twice in a row. It asks again after every launch of the app until access is granted.
+
 ## [0.3.1] — 2026-10-25
 
 ### Changed

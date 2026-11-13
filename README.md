@@ -139,6 +139,7 @@ Sizes, memory and where each app keeps its settings, counters and keys: [docs/DE
 
 What changed in each version: [CHANGELOG.md](CHANGELOG.md).
 
+- **0.3.2** — Mac: the volume slider plays its sound every time it is let go.
 - **0.3.1** — the phones' settings look like the Mac's; smaller and lighter Mac and iPhone apps; `build.sh` and `install.sh`.
 - **0.3.0** — experimental iPhone app, sync between the Mac and the phones.
 - **0.2.0** — experimental Android app; the Mac app is unchanged.

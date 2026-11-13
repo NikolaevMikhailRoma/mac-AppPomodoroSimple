@@ -11,6 +11,8 @@ final class SoundPlayer: SoundOutput {
 
     func play(_ name: String, volume: Double) {
         guard name != "None", let sound = NSSound(named: name) else { return }
+        // NSSound(named:) is one shared object, and play() does nothing while it still plays.
+        sound.stop()
         sound.volume = Float(volume)
         sound.play()
     }
