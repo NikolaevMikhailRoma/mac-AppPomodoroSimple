@@ -119,11 +119,10 @@ public final class PomodoroTimer {
 
     public func skip() {
         engine.rollOverDay(EngineState.day(of: Date()))
-        let before = engine.state
         let now = Date()
         let events = engine.skip(now: now)
         ring(events, late: false)
-        reportWork(events, before: before, now: now)
+        reportWork(events, now: now)
         publish()
     }
 
@@ -152,12 +151,11 @@ public final class PomodoroTimer {
                 events += engine.update(now: endsAt)
             }
         }
-        let before = engine.state
         let current = engine.update(now: now)
         events += current
         ring(events, late: late)
         // Only what ended with the app running: intervals caught up after a close rang without it.
-        if !late { reportWork(current, before: before, now: now) }
+        if !late { reportWork(current, now: now) }
         publish()
     }
 
@@ -221,9 +219,10 @@ public final class PomodoroTimer {
         }
     }
 
-    private func reportWork(_ events: [EngineEvent], before: EngineState, now: Date) {
+    /// The length is the Work interval setting, not what the dial showed for this one.
+    private func reportWork(_ events: [EngineEvent], now: Date) {
         guard events.contains(.phaseFinished(.work)) else { return }
-        onWorkFinished?(DateInterval(start: now.addingTimeInterval(-before.phaseDuration), end: now))
+        onWorkFinished?(DateInterval(start: now.addingTimeInterval(-settings.intervals.duration(for: .work)), end: now))
     }
 
     /// The screen gets every tick. What is saved and what the alerts show

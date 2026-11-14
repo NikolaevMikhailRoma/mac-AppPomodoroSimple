@@ -149,7 +149,7 @@ struct PomodoroTimerTests {
         #expect(s.timer.settings.sound.breakEndedSound == "Ping")
     }
 
-    @Test("work that ends here is reported as its full length ending now; a break is not")
+    @Test("work that ends here is reported as the Work interval setting ending now; a break is not")
     func workFinished() {
         let s = Setup(hub: true)
         var reported: [DateInterval] = []
@@ -168,6 +168,6 @@ struct PomodoroTimerTests {
         ranOut.timer.receive(ended(0.5))
         ranOut.timer.tick()
         #expect(reported.count == 2)
-        #expect(reported.last?.duration == 60)
+        #expect(reported.last?.duration == 1500)
     }
 }
