@@ -25,7 +25,8 @@ struct ExperimentalTab: View {
                 .frame(width: metrics.controlWidth)
             }
             HintRow(statusText, button: "Send Test Event", metrics: metrics) {
-                Task { await export.sendTest(workMinutes: timer.settings.intervals.workMinutes) }
+                // Where the next work interval will go.
+                Task { await export.sendTest(number: timer.state.completedToday + 1) }
             }
             .disabled(export.status == .sending)
 

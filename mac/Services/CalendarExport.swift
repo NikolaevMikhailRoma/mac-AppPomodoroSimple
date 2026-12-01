@@ -3,8 +3,9 @@ import Observation
 import PomodoroConfig
 import PomodoroCore
 
-/// Experimental: each finished work interval becomes a Google Calendar event,
-/// written by Claude Code (`claude -p`) through its Google Calendar connector.
+/// Experimental: each finished work interval becomes a Google Calendar event
+/// in the day's next hour from 12:00 (config.json), written by Claude Code
+/// (`claude -p`) through its Google Calendar connector.
 /// Only the settings are saved; the last result lives in memory, and claude
 /// keeps no session on disk.
 @MainActor
@@ -35,15 +36,20 @@ final class CalendarExport {
             ?? CalendarExportSettings(enabled: false, title: config.title, color: config.color)
     }
 
-    func workFinished(_ worked: DateInterval) {
+    /// `number`: the day's count with this interval, from 1.
+    func workFinished(number: Int) {
         guard settings.enabled else { return }
-        Task { await send(worked) }
+        Task { await send(slot(number)) }
     }
 
-    /// A real event, as a work interval of `workMinutes` ending now would make.
-    func sendTest(workMinutes: Double) async {
-        let end = Date()
-        await send(DateInterval(start: end.addingTimeInterval(-workMinutes * 60), end: end))
+    /// A real event, in the slot of the day's `number`-th work interval.
+    func sendTest(number: Int) async {
+        await send(slot(number))
+    }
+
+    private func slot(_ number: Int) -> DateInterval {
+        ClaudeCalendar.slot(number: number, day: Date(), firstHour: config.firstEventHour,
+                            minutes: config.eventMinutes, calendar: .current)
     }
 
     private func send(_ worked: DateInterval) async {

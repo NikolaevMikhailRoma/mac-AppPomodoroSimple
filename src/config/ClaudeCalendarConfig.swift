@@ -13,6 +13,9 @@ public struct ClaudeCalendarConfig: Codable, Equatable, Sendable {
     /// The first launch's title and colour, until the user changes them.
     public var title = "Pomodoro"
     public var color = CalendarColor.sage
+    /// The day's work intervals go back to back from this hour, one `eventMinutes` slot each.
+    public var firstEventHour = 12
+    public var eventMinutes = 60
 
     public init() {}
 }

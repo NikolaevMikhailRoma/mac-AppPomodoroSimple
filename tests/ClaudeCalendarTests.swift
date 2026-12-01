@@ -19,6 +19,17 @@ struct ClaudeCalendarTests {
         #expect(prompt.contains("colorId: 2."))
     }
 
+    @Test("the day's n-th work interval takes the n-th hour from 12:00, whenever it ended")
+    func slots() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Asia/Ho_Chi_Minh")!
+        // `start` is 13:00 there.
+        let first = ClaudeCalendar.slot(number: 1, day: start, firstHour: 12, minutes: 60, calendar: calendar)
+        let third = ClaudeCalendar.slot(number: 3, day: start, firstHour: 12, minutes: 60, calendar: calendar)
+        #expect(first == DateInterval(start: start.addingTimeInterval(-3600), duration: 3600))
+        #expect(third == DateInterval(start: start.addingTimeInterval(3600), duration: 3600))
+    }
+
     @Test("colour ids follow the API's numbering")
     func colorIds() {
         #expect(CalendarColor.lavender.colorId == "1")

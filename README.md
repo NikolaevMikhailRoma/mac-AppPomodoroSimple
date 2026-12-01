@@ -73,12 +73,14 @@ notifications stay each device's own.
 ## Google Calendar through Claude Code (experimental, Mac)
 
 **Settings → Experimental → Add work intervals to Google Calendar**: when a work interval ends, ran out or finished early,
-the Mac adds an event as long as the work interval, ending at that moment, under your title and colour.
+the Mac adds an event under your title and colour. The day's work intervals go back to back from 12:00, an hour
+each, whenever they were done: the first is 12:00–13:00, the third 14:00–15:00. The count is the day's counter, so
+intervals done on a phone keep their hours empty. The start hour and length are `claudeCalendar` in `config.json`.
 
 - It runs [Claude Code](https://claude.com/claude-code) as `claude -p` with its Google Calendar connector: Claude Code
   must be installed at `~/.local/bin/claude`, signed in, and the connector connected (`/mcp` in Claude Code). Each event
   is one short Claude request.
-- **Send Test Event** adds a real event of one work interval ending now.
+- **Send Test Event** adds a real event in the hour the next work interval will take.
 - Nothing is stored: the last result shows until the app quits, and Claude Code keeps no session of these runs.
 - Only intervals that end on the Mac count: one finished early on a phone does not.
 

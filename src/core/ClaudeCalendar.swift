@@ -57,6 +57,14 @@ public enum ClaudeCalendar {
             + "Reply with the created event's ID only, nothing else."
     }
 
+    /// The day's `number`-th work interval (from 1) takes the `number`-th of back-to-back `minutes`-long slots from `firstHour`:00.
+    /// Usage: `ClaudeCalendar.slot(number: 3, day: Date(), firstHour: 12, minutes: 60, calendar: .current)` is 14:00–15:00 today
+    public static func slot(number: Int, day: Date, firstHour: Int, minutes: Int, calendar: Calendar) -> DateInterval {
+        let first = calendar.date(bySettingHour: firstHour, minute: 0, second: 0, of: day)!
+        let start = calendar.date(byAdding: .minute, value: (number - 1) * minutes, to: first)!
+        return DateInterval(start: start, duration: TimeInterval(minutes * 60))
+    }
+
     /// `output` is what `claude -p --output-format json` printed; `errors`, its stderr.
     public static func parse(output: Data, errors: Data) -> Reply {
         guard let json = (try? JSONSerialization.jsonObject(with: output)) as? [String: Any] else {

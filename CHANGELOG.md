@@ -2,6 +2,11 @@
 
 All notable changes, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+- Mac, experimental Google Calendar: the day's work intervals go back to back from 12:00, an hour each, whenever they were done: the first is 12:00–13:00, the third 14:00–15:00.
+
 ## [0.3.2] — 2026-11-13
 
 ### Added

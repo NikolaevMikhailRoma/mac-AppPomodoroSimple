@@ -18,7 +18,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                               sound: SoundPlayer(), alerts: Notifier(), isHub: true)
         Theme.applyAppearance(timer.settings.general.appearance)
         calendar = CalendarExport(config: config.claudeCalendar, defaults: .standard)
-        timer.onWorkFinished = { [weak self] worked in self?.calendar.workFinished(worked) }
+        timer.onWorkFinished = { [weak self] number in self?.calendar.workFinished(number: number) }
         sync = SyncServer(devices: PairedDevices())
         sync.currentState = { [weak self] in self?.timer.state }
         sync.onState = { [weak self] state in self?.timer.receive(state) }
@@ -32,7 +32,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if CommandLine.arguments.contains("--pair") { sync.beginPairing() }
         if CommandLine.arguments.contains("--calendar-test") {
             Task {
-                await calendar.sendTest(workMinutes: timer.settings.intervals.workMinutes)
+                await calendar.sendTest(number: timer.state.completedToday + 1)
                 print("calendar-test: \(calendar.status)")
                 exit(0)
             }

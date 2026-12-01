@@ -139,6 +139,8 @@
     "allowedTools": "mcp__claude_ai_Google_Calendar",
     "timeoutSeconds": 120,
     "title": "Pomodoro",
-    "color": "sage"
+    "color": "sage",
+    "firstEventHour": 12,
+    "eventMinutes": 60
   }
 }
