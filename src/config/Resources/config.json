@@ -133,11 +133,10 @@
     "longBreakAfter": 4
   },
 
-  "claudeCalendar": {
-    "claudePath": "~/.local/bin/claude",
-    "model": "haiku",
-    "allowedTools": "mcp__claude_ai_Google_Calendar",
-    "timeoutSeconds": 120,
+  "googleCalendar": {
+    "scopes": ["openid", "email", "https://www.googleapis.com/auth/calendar.events.owned"],
+    "requestTimeoutSeconds": 30,
+    "signInTimeoutSeconds": 300,
     "title": "Pomodoro",
     "color": "sage",
     "firstEventHour": 12,

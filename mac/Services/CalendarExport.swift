@@ -3,11 +3,9 @@ import Observation
 import PomodoroConfig
 import PomodoroCore
 
-/// Experimental: each finished work interval becomes a Google Calendar event
-/// in the day's next hour from 12:00 (config.json), written by Claude Code
-/// (`claude -p`) through its Google Calendar connector.
-/// Only the settings are saved; the last result lives in memory, and claude
-/// keeps no session on disk.
+/// Experimental: each finished work interval becomes an event in the user's
+/// primary Google Calendar, in the day's next hour from 12:00 (config.json),
+/// through the Calendar API. The settings are saved; the last result lives in memory.
 @MainActor
 @Observable
 final class CalendarExport {
@@ -23,17 +21,50 @@ final class CalendarExport {
         didSet { defaults.set(try? JSONEncoder().encode(settings), forKey: Self.settingsKey) }
     }
     private(set) var status = Status.idle
-    private(set) var signInEnds: Date?
+    /// The browser's Google sign-in is open.
+    private(set) var connecting = false
+    var account: String? { auth.account }
+    var firstEventHour: Int { config.firstEventHour }
 
-    @ObservationIgnored private let config: ClaudeCalendarConfig
+    @ObservationIgnored private let config: GoogleCalendarConfig
     @ObservationIgnored private let defaults: UserDefaults
+    @ObservationIgnored private let auth: GoogleAuth
+    @ObservationIgnored private var signIn: Task<Void, Never>?
 
-    init(config: ClaudeCalendarConfig, defaults: UserDefaults) {
+    init(config: GoogleCalendarConfig, defaults: UserDefaults) {
         self.config = config
         self.defaults = defaults
+        auth = GoogleAuth(config: config, defaults: defaults)
         settings = defaults.data(forKey: Self.settingsKey)
             .flatMap { try? JSONDecoder().decode(CalendarExportSettings.self, from: $0) }
             ?? CalendarExportSettings(enabled: false, title: config.title, color: config.color)
+    }
+
+    func connect() {
+        connecting = true
+        status = .idle
+        signIn = Task {
+            do {
+                try await auth.connect()
+            } catch is CancellationError {
+            } catch {
+                status = .failed(Self.text(error))
+            }
+            connecting = false
+        }
+    }
+
+    func cancelConnect() {
+        signIn?.cancel()
+    }
+
+    func disconnect() async {
+        do {
+            try await auth.disconnect()
+            status = .idle
+        } catch {
+            status = .failed(Self.text(error))
+        }
     }
 
     /// `number`: the day's count with this interval, from 1.
@@ -48,59 +79,36 @@ final class CalendarExport {
     }
 
     private func slot(_ number: Int) -> DateInterval {
-        ClaudeCalendar.slot(number: number, day: Date(), firstHour: config.firstEventHour,
+        GoogleCalendar.slot(number: number, day: Date(), firstHour: config.firstEventHour,
                             minutes: config.eventMinutes, calendar: .current)
     }
 
-    private func send(_ worked: DateInterval) async {
+    private func send(_ interval: DateInterval) async {
         let title = settings.title.trimmingCharacters(in: .whitespaces)
         guard !title.isEmpty else {
             status = .failed("The event title is empty")
             return
         }
         status = .sending
-        let prompt = ClaudeCalendar.createPrompt(title: title, interval: worked, color: settings.color, timeZone: .current)
-        let config = config
-        let reply = await Task.detached { Self.run(prompt, config) }.value
-        if let ends = reply.signInEnds { signInEnds = ends }
-        switch reply.outcome {
-        case .created: status = .added(worked)
-        case .failed(let message): status = .failed(message)
+        do {
+            _ = try await create(interval, title: title, renew: false)
+            status = .added(interval)
+        } catch {
+            status = .failed(Self.text(error))
         }
     }
 
-    /// Blocks until claude exits; a run past the timeout is stopped.
-    private nonisolated static func run(_ prompt: String, _ config: ClaudeCalendarConfig) -> ClaudeCalendar.Reply {
-        let path = (config.claudePath as NSString).expandingTildeInPath
-        guard FileManager.default.isExecutableFile(atPath: path) else {
-            return ClaudeCalendar.Reply(outcome: .failed("No claude at \(config.claudePath)"), signInEnds: nil)
-        }
-        let process = Process()
-        process.executableURL = URL(fileURLWithPath: path)
-        process.arguments = ["-p", prompt, "--allowedTools", config.allowedTools, "--model", config.model,
-                             "--output-format", "json", "--no-session-persistence"]
-        // No project folder: no CLAUDE.md or project settings to steer the run.
-        process.currentDirectoryURL = FileManager.default.temporaryDirectory
-        // claude -p reads a piped stdin as part of the prompt; this one is empty.
-        process.standardInput = FileHandle.nullDevice
-        let output = Pipe()
-        let errors = Pipe()
-        process.standardOutput = output
-        process.standardError = errors
-        do {
-            try process.run()
-        } catch {
-            return ClaudeCalendar.Reply(outcome: .failed("Could not start claude: \(error.localizedDescription)"), signInEnds: nil)
-        }
-        let timeout = DispatchWorkItem { process.terminate() }
-        DispatchQueue.global().asyncAfter(deadline: .now() + config.timeoutSeconds, execute: timeout)
-        let out = output.fileHandleForReading.readDataToEndOfFile()
-        let err = errors.fileHandleForReading.readDataToEndOfFile()
-        process.waitUntilExit()
-        timeout.cancel()
-        if process.terminationReason == .uncaughtSignal {
-            return ClaudeCalendar.Reply(outcome: .failed("claude did not finish in \(Int(config.timeoutSeconds)) s"), signInEnds: nil)
-        }
-        return ClaudeCalendar.parse(output: out, errors: err)
+    /// A 401 means the access token ended early: one more try with a new one.
+    private func create(_ interval: DateInterval, title: String, renew: Bool) async throws -> String {
+        let token = try await auth.accessToken(renew: renew)
+        let request = GoogleCalendar.eventRequest(accessToken: token, title: title, interval: interval,
+                                                  color: settings.color, timeZone: .current)
+        let (data, status) = try await auth.send(request)
+        if status == 401, !renew { return try await create(interval, title: title, renew: true) }
+        return try GoogleCalendar.eventId(from: data, status: status).get()
+    }
+
+    private static func text(_ error: Error) -> String {
+        (error as? GoogleCalendar.Failure)?.text ?? error.localizedDescription
     }
 }

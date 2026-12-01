@@ -23,14 +23,21 @@ The timer state holds the counters: `completedToday` (Today) and `sinceLongBreak
 
 | What | Where |
 |---|---|
-| Settings, paired phones | `~/Library/Preferences/com.nikolaev.pomodoro.plist`: `Settings`, `SyncDevices`, `SyncMacId`, `CalendarExport` (Experimental tab) |
+| Settings, paired phones | `~/Library/Preferences/com.nikolaev.pomodoro.plist`: `Settings`, `SyncDevices`, `SyncMacId`, `CalendarExport` (Experimental tab), `GoogleAccount` (the connected address) |
 | Phones' keys | login Keychain: service `com.nikolaev.pomodoro.sync`, account = the phone's id |
+| Google sign-in (refresh token) | login Keychain: service `com.nikolaev.pomodoro.google`, account `refresh-token` |
 | Timer and counters | memory only: a restart starts from zero, unless a paired phone sends its state |
-| Last Google Calendar result, Claude sign-in end | memory only; `claude -p` runs with `--no-session-persistence` |
+| Last Google Calendar result, access token | memory only |
 
 `defaults read com.nikolaev.pomodoro`. A debug build (`.build/debug/Pomodoro`) keeps
 its own settings under `Pomodoro`; `--pair` prints the pairing link; `--calendar-test` sends
 the Experimental tab's test event (a real one), prints the result and quits.
+
+Google Calendar needs the OAuth client of a Google Cloud project: Calendar API enabled, a
+**Desktop app** client, scopes `openid`, `email`, `calendar.events.owned`. It is
+`mac/Resources/google-client.json`, gitignored, `{"clientId": "…", "clientSecret": "…"}`;
+`build.sh` copies it into `Contents/Resources`, a debug build looks for it next to the binary.
+Without it **Connect…** says so.
 
 ### iPhone
 

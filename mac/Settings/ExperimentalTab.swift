@@ -3,7 +3,7 @@ import PomodoroCore
 import PomodoroConfig
 import PomodoroUI
 
-/// Finished work intervals as Google Calendar events, through Claude Code.
+/// Finished work intervals as Google Calendar events, through the Calendar API.
 struct ExperimentalTab: View {
     @Bindable var export: CalendarExport
     let timer: PomodoroTimer
@@ -12,6 +12,17 @@ struct ExperimentalTab: View {
     var body: some View {
         VStack(spacing: 0) {
             ToggleRow("Add work intervals to Google Calendar", isOn: $export.settings.enabled, metrics: metrics)
+            FormRow("Google account", metrics: metrics) {
+                if export.connecting {
+                    Hint("Waiting for the browser…", metrics: metrics)
+                    Button("Cancel") { export.cancelConnect() }
+                } else if let account = export.account {
+                    Hint(account, metrics: metrics)
+                    Button("Disconnect") { Task { await export.disconnect() } }
+                } else {
+                    Button("Connect…") { export.connect() }
+                }
+            }
             FormRow("Event title", metrics: metrics) {
                 TextField("", text: $export.settings.title)
                     .labelsHidden()
@@ -28,24 +39,21 @@ struct ExperimentalTab: View {
                 // Where the next work interval will go.
                 Task { await export.sendTest(number: timer.state.completedToday + 1) }
             }
-            .disabled(export.status == .sending)
+            .disabled(export.status == .sending || export.connecting || export.account == nil)
 
-            Hint("Runs Claude Code (claude -p) with its Google Calendar connector, which has to be connected in Claude. "
-                 + "Nothing is kept: the result above is gone when the app quits.", metrics: metrics)
+            Hint("Each work interval of the day takes the next hour in your primary calendar, from \(export.firstEventHour):00. "
+                 + "On connecting, Google says the app isn't verified: choose Advanced → Go to Pomodoro.", metrics: metrics)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.top, metrics.sectionTopPadding)
         }
     }
 
     private var statusText: String {
-        let state: String
         switch export.status {
-        case .idle: state = "Nothing sent yet"
-        case .sending: state = "Sending…"
-        case .added(let worked): state = "Added \(worked.start.formatted(date: .omitted, time: .shortened))–\(worked.end.formatted(date: .omitted, time: .shortened))"
-        case .failed(let message): state = message
+        case .idle: "Nothing sent yet"
+        case .sending: "Sending…"
+        case .added(let worked): "Added \(worked.start.formatted(date: .omitted, time: .shortened))–\(worked.end.formatted(date: .omitted, time: .shortened))"
+        case .failed(let message): message
         }
-        guard let ends = export.signInEnds else { return state }
-        return state + "\nClaude sign-in ends \(ends.formatted(date: .abbreviated, time: .omitted))"
     }
 }

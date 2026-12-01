@@ -70,19 +70,22 @@ notifications stay each device's own.
   an iPhone with the app closed does not, so a pause on the Mac does not stop
   its ring.
 
-## Google Calendar through Claude Code (experimental, Mac)
+## Google Calendar (experimental, Mac)
 
 **Settings → Experimental → Add work intervals to Google Calendar**: when a work interval ends, ran out or finished early,
-the Mac adds an event under your title and colour. The day's work intervals go back to back from 12:00, an hour
-each, whenever they were done: the first is 12:00–13:00, the third 14:00–15:00. The count is the day's counter, so
-intervals done on a phone keep their hours empty. The start hour and length are `claudeCalendar` in `config.json`.
+the Mac adds an event to your primary Google Calendar under your title and colour. The day's work intervals go back to
+back from 12:00, an hour each, whenever they were done: the first is 12:00–13:00, the third 14:00–15:00. The count is
+the day's counter, so intervals done on a phone keep their hours empty. The start hour and length are `googleCalendar`
+in `config.json`.
 
-- It runs [Claude Code](https://claude.com/claude-code) as `claude -p` with its Google Calendar connector: Claude Code
-  must be installed at `~/.local/bin/claude`, signed in, and the connector connected (`/mcp` in Claude Code). Each event
-  is one short Claude request.
+- **Connect…** opens Google's sign-in in the browser. Google warns that the app isn't verified: choose
+  **Advanced → Go to Pomodoro**. The app asks only to add and change events in the calendars you own, and for your
+  address, to show which account is connected. Until Google verifies the app, at most 100 accounts can connect.
+- The sign-in stays in the Mac's Keychain; **Disconnect** revokes it at Google and deletes it. See [PRIVACY.md](PRIVACY.md).
 - **Send Test Event** adds a real event in the hour the next work interval will take.
-- Nothing is stored: the last result shows until the app quits, and Claude Code keeps no session of these runs.
 - Only intervals that end on the Mac count: one finished early on a phone does not.
+- Building it yourself: the app takes the OAuth client of a Google Cloud project from `mac/Resources/google-client.json`
+  ([docs/DEBUG.md](docs/DEBUG.md)).
 
 # Run the app
 
@@ -153,7 +156,7 @@ Sizes, memory and where each app keeps its settings, counters and keys: [docs/DE
 
 What changed in each version: [CHANGELOG.md](CHANGELOG.md).
 
-- **0.3.2** — Mac: work intervals to Google Calendar through Claude Code (experimental); the volume slider plays its sound every time it is let go.
+- **0.3.2** — Mac: the volume slider plays its sound every time it is let go.
 - **0.3.1** — the phones' settings look like the Mac's; smaller and lighter Mac and iPhone apps; `build.sh` and `install.sh`.
 - **0.3.0** — experimental iPhone app, sync between the Mac and the phones.
 - **0.2.0** — experimental Android app; the Mac app is unchanged.

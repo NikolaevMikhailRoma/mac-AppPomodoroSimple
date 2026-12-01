@@ -17,7 +17,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         timer = PomodoroTimer(intervals: config.intervals, dial: config.dial.dial,
                               sound: SoundPlayer(), alerts: Notifier(), isHub: true)
         Theme.applyAppearance(timer.settings.general.appearance)
-        calendar = CalendarExport(config: config.claudeCalendar, defaults: .standard)
+        calendar = CalendarExport(config: config.googleCalendar, defaults: .standard)
         timer.onWorkFinished = { [weak self] number in self?.calendar.workFinished(number: number) }
         sync = SyncServer(devices: PairedDevices())
         sync.currentState = { [weak self] in self?.timer.state }

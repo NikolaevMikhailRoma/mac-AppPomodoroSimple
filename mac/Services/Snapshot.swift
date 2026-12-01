@@ -56,7 +56,7 @@ enum Snapshot {
             timer: timer(config),
             loginItem: LoginItem(),
             config: config,
-            calendar: CalendarExport(config: config.claudeCalendar, defaults: UserDefaults(suiteName: "PomodoroSnapshot")!),
+            calendar: CalendarExport(config: config.googleCalendar, defaults: UserDefaults(suiteName: "PomodoroSnapshot")!),
             tab: tab
         )
 

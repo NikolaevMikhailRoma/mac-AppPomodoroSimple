@@ -16,3 +16,6 @@ ios/Pomodoro.xcodeproj/
 ios/**/Info.plist
 
 .DS_Store
+
+# The Google Cloud OAuth client for the calendar export (docs/DEBUG.md)
+mac/Resources/google-client.json

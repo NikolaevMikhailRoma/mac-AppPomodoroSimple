@@ -25,6 +25,12 @@ build_mac() {
     # in Contents/Resources at runtime.
     cp -R .build/release/Pomodoro_PomodoroConfig.bundle Pomodoro.app/Contents/Resources/
     cp mac/Resources/AppIcon.icns Pomodoro.app/Contents/Resources/AppIcon.icns
+    # Gitignored: the Google Cloud project's OAuth client (docs/DEBUG.md).
+    if [ -f mac/Resources/google-client.json ]; then
+        cp mac/Resources/google-client.json Pomodoro.app/Contents/Resources/
+    else
+        echo "No mac/Resources/google-client.json: Google Calendar will not connect" >&2
+    fi
     swift scripts/apply-config.swift app.json Pomodoro.app/Contents/Info.plist
     codesign --force --deep --sign - Pomodoro.app
     echo "Built Pomodoro.app — run with: open Pomodoro.app"

@@ -60,7 +60,7 @@ public struct SettingsView<General: View, SoundNotes: View, Devices: View, Exper
 
     private var metrics: SettingsWindowConfig { config.settingsMetrics }
 
-    /// Experimental runs Claude Code, which only the Mac has.
+    /// Experimental is the Mac's Google Calendar export.
     private var tabs: [SettingsTab] { SettingsTab.allCases.filter { $0 != .experimental || !AppConfig.onPhone } }
 
     public var body: some View {
