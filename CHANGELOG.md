@@ -2,21 +2,17 @@
 
 All notable changes, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [0.4.0] — 2026-12-01
 
 ### Added
 - Mac, experimental: each finished work interval can become an event in your primary Google Calendar, with your title and colour, in **Settings → Experimental**, after connecting a Google account there in the browser. The day's work intervals go back to back from 12:00, an hour each, whenever they were done: the first is 12:00–13:00, the third 14:00–15:00.
-
-### Known issues
-- Mac, after an update: the first event sent to Google Calendar asks for the login keychain password, as a paired phone does.
-
-## [0.3.2] — 2026-11-13
 
 ### Fixed
 - Mac: letting go of the volume slider plays the sound every time, even while the previous one still plays.
 
 ### Known issues
-- Mac, after an update: when a paired phone first connects after the app starts, macOS asks for the login keychain password, sometimes twice in a row. It asks again after every launch of the app until access is granted.
+- Mac, after an update: macOS asks for the login keychain password when a paired phone first connects after the app starts, sometimes twice in a row, and when the first event goes to Google Calendar. It asks again after every launch of the app until access is granted.
+- Google Calendar: Google warns that the app isn't verified (choose **Advanced → Go to Pomodoro**), and at most 100 Google accounts can connect until it is.
 
 ## [0.3.1] — 2026-10-25
 
@@ -67,6 +63,7 @@ The macOS app is unchanged apart from the version number.
 ### Added
 - First release: menu bar timer with a popover ring, work and break intervals, settings window.
 
+[0.4.0]: https://github.com/NikolaevMikhailRoma/mac-AppPomodoroSimple/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/NikolaevMikhailRoma/mac-AppPomodoroSimple/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/NikolaevMikhailRoma/mac-AppPomodoroSimple/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/NikolaevMikhailRoma/mac-AppPomodoroSimple/compare/v0.1.2...v0.2.0

@@ -22,6 +22,7 @@ to type it.
 forgot to start the timer — or skips a break. 
 - The ⊗ button stops the timer and puts the interval back to its full length.
 - Settings: general, interval lengths, the sound and notification, linked devices.
+- Mac, experimental: each finished work interval becomes an event in your Google Calendar.
 
 ## macOS
 
@@ -34,6 +35,7 @@ appearance. Tested by Macbook Pro M1 Max.
   <img src="assets/settings-general.png" width="270" alt="General">
   <img src="assets/settings-intervals.png" width="270" alt="Intervals">
   <img src="assets/settings-sounds.png" width="270" alt="Notifications & Sounds">
+  <img src="assets/settings-experimental.png" width="270" alt="Experimental: Google Calendar">
 </p>
 
 ## Android
@@ -98,8 +100,8 @@ Download from the [latest release](https://github.com/NikolaevMikhailRoma/mac-Ap
 macOS 15 or newer.
 
 1. Download `Pomodoro.app.zip`, unzip it and move `Pomodoro.app` to Applications.
-2. Open it. The app is not notarized by Apple, будут запрошены разрешения для открытия. Если нет, so macOS blocks the first launch: go to
-   **System Settings → Privacy & Security**, click **Open Anyway** under Security
+2. Open it. The app is not notarized by Apple, so macOS asks whether to open it. If it blocks the first launch
+   instead, go to **System Settings → Privacy & Security**, click **Open Anyway** under Security
    (the button is there for about an hour) and enter your password.
 3. Allow notifications or no:) The timer is in the
    menu bar.
@@ -156,7 +158,7 @@ Sizes, memory and where each app keeps its settings, counters and keys: [docs/DE
 
 What changed in each version: [CHANGELOG.md](CHANGELOG.md).
 
-- **0.3.2** — Mac: the volume slider plays its sound every time it is let go.
+- **0.4.0** — Mac: work intervals to Google Calendar (experimental); the volume slider plays its sound every time it is let go.
 - **0.3.1** — the phones' settings look like the Mac's; smaller and lighter Mac and iPhone apps; `build.sh` and `install.sh`.
 - **0.3.0** — experimental iPhone app, sync between the Mac and the phones.
 - **0.2.0** — experimental Android app; the Mac app is unchanged.
