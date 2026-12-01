@@ -42,8 +42,8 @@ public enum GoogleCalendar {
         public var expiresAt: Date
         /// Only from exchanging a sign-in code.
         public var refreshToken: String?
-        /// From the ID token, with `email` among the scopes.
-        public var email: String?
+        /// What the user allowed: on the consent screen each scope can be left unticked.
+        public var scopes: Set<String>
     }
 
     public enum Failure: Error, Equatable, Sendable {
@@ -161,7 +161,7 @@ public enum GoogleCalendar {
         }
         return .success(Tokens(accessToken: access, expiresAt: now.addingTimeInterval(lifetime),
                                refreshToken: json["refresh_token"] as? String,
-                               email: (json["id_token"] as? String).flatMap(email(fromIDToken:))))
+                               scopes: Set((json["scope"] as? String ?? "").split(separator: " ").map(String.init))))
     }
 
     /// The created event's id, or Google's reason for refusing it.
@@ -187,17 +187,6 @@ public enum GoogleCalendar {
             ?? String(decoding: data, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { return "Google replied \(status)" }
         return "Google: " + (text.count > messageLimit ? String(text.prefix(messageLimit)) + "…" : text)
-    }
-
-    /// The token's signature is not checked: it came straight from Google over TLS, and only names the account in settings.
-    private static func email(fromIDToken token: String) -> String? {
-        let parts = token.split(separator: ".")
-        guard parts.count == 3 else { return nil }
-        var text = parts[1].replacingOccurrences(of: "-", with: "+").replacingOccurrences(of: "_", with: "/")
-        text += String(repeating: "=", count: (4 - text.count % 4) % 4)
-        guard let data = Data(base64Encoded: text),
-              let claims = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] else { return nil }
-        return claims["email"] as? String
     }
 
     private static func form(_ url: URL, _ fields: [String: String]) -> URLRequest {

@@ -79,8 +79,8 @@ the day's counter, so intervals done on a phone keep their hours empty. The star
 in `config.json`.
 
 - **Connect…** opens Google's sign-in in the browser. Google warns that the app isn't verified: choose
-  **Advanced → Go to Pomodoro**. The app asks only to add and change events in the calendars you own, and for your
-  address, to show which account is connected. Until Google verifies the app, at most 100 accounts can connect.
+  **Advanced → Go to Pomodoro**. The app asks only for the events in the calendars you own, and only adds them.
+  Until Google verifies the app, at most 100 accounts can connect.
 - The sign-in stays in the Mac's Keychain; **Disconnect** revokes it at Google and deletes it. See [PRIVACY.md](PRIVACY.md).
 - **Send Test Event** adds a real event in the hour the next work interval will take.
 - Only intervals that end on the Mac count: one finished early on a phone does not.

@@ -7,15 +7,14 @@ import Security
 
 /// Google sign-in for the calendar export: the browser, a one-off listener on
 /// 127.0.0.1 for its return, and the refresh token in the login Keychain.
-/// The account's address is in the defaults, so the settings show it without
-/// reading the Keychain.
+/// Whether an account is connected is in the defaults, so the settings show it
+/// without reading the Keychain.
 @MainActor
 @Observable
 final class GoogleAuth {
-    private static let accountKey = "GoogleAccount"
+    private static let connectedKey = "GoogleConnected"
 
-    /// The signed-in account's address; nil when not connected.
-    private(set) var account: String?
+    private(set) var connected: Bool
 
     @ObservationIgnored private let config: GoogleCalendarConfig
     @ObservationIgnored private let defaults: UserDefaults
@@ -27,7 +26,7 @@ final class GoogleAuth {
     init(config: GoogleCalendarConfig, defaults: UserDefaults) {
         self.config = config
         self.defaults = defaults
-        account = defaults.string(forKey: Self.accountKey)
+        connected = defaults.bool(forKey: Self.connectedKey)
         let configuration = URLSessionConfiguration.ephemeral
         configuration.timeoutIntervalForRequest = config.requestTimeoutSeconds
         session = URLSession(configuration: configuration)
@@ -46,12 +45,15 @@ final class GoogleAuth {
         let target = try await loopback.firstRequest(timeout: config.signInTimeoutSeconds)
         let code = try GoogleCalendar.code(fromRedirect: target, state: state).get()
         let tokens = try await fetchTokens(GoogleCalendar.codeRequest(client: client, code: code, verifier: verifier, redirect: redirect))
+        guard Set(config.scopes).isSubset(of: tokens.scopes) else {
+            throw GoogleCalendar.Failure.message("Google gave no access to the calendar: connect again and tick it")
+        }
         guard let refresh = tokens.refreshToken else { throw GoogleCalendar.Failure.message("Google sent no refresh token") }
         guard Keychain.save(refresh) else { throw GoogleCalendar.Failure.message("The Keychain refused to keep the Google sign-in") }
         refreshToken = refresh
         access = (tokens.accessToken, tokens.expiresAt)
-        account = tokens.email ?? "Google account"
-        defaults.set(account, forKey: Self.accountKey)
+        connected = true
+        defaults.set(true, forKey: Self.connectedKey)
     }
 
     /// Revokes the app's access at Google and forgets it here; the sign-in is gone from this Mac even when Google fails.
@@ -99,7 +101,7 @@ final class GoogleAuth {
     }
 
     private func storedRefreshToken() async throws -> String {
-        guard account != nil else { throw GoogleCalendar.Failure.message("Connect a Google account first") }
+        guard connected else { throw GoogleCalendar.Failure.message("Connect a Google account first") }
         if let refreshToken { return refreshToken }
         // Off the main thread: the Keychain may ask for the login password.
         guard let token = await Task.detached(operation: { Keychain.read() }).value else {
@@ -113,8 +115,8 @@ final class GoogleAuth {
         Keychain.delete()
         refreshToken = nil
         access = nil
-        account = nil
-        defaults.removeObject(forKey: Self.accountKey)
+        connected = false
+        defaults.removeObject(forKey: Self.connectedKey)
     }
 
     /// `build.sh` puts it in Contents/Resources from the gitignored mac/Resources/google-client.json.

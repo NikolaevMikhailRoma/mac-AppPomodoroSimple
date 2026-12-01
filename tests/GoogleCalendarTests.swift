@@ -44,14 +44,14 @@ struct GoogleCalendarTests {
 
     @Test("the sign-in page asks for a code to the loopback, with PKCE, the scopes and a refresh token")
     func signInURL() {
-        let url = GoogleCalendar.signInURL(client: client, redirect: redirect, scopes: ["openid", "email"],
+        let url = GoogleCalendar.signInURL(client: client, redirect: redirect, scopes: ["a", "b"],
                                            verifier: "verifier", state: "state")
         let query = items(url)
         #expect(url.absoluteString.hasPrefix("https://accounts.google.com/o/oauth2/v2/auth?"))
         #expect(query["client_id"] == client.clientId)
         #expect(query["redirect_uri"] == "http://127.0.0.1:50123")
         #expect(query["response_type"] == "code")
-        #expect(query["scope"] == "openid email")
+        #expect(query["scope"] == "a b")
         #expect(query["code_challenge"] == GoogleCalendar.challenge(for: "verifier"))
         #expect(query["code_challenge_method"] == "S256")
         #expect(query["state"] == "state")
@@ -104,15 +104,18 @@ struct GoogleCalendarTests {
         #expect(CalendarColor.tomato.colorId == "11")
     }
 
-    @Test("a token reply gives the access token's end, the refresh token and the account from the ID token")
+    @Test("a token reply gives the access token's end, the refresh token and the scopes the user allowed")
     func tokens() {
-        let claims = Data(#"{"email":"me@example.com"}"#.utf8).base64EncodedString()
-            .replacingOccurrences(of: "=", with: "")
         let reply = GoogleCalendar.tokens(from: json([
-            "access_token": "ya29", "expires_in": 3599, "refresh_token": "1//0g", "id_token": "h.\(claims).s",
+            "access_token": "ya29", "expires_in": 3599, "refresh_token": "1//0g",
+            "scope": "https://www.googleapis.com/auth/calendar.events.owned openid",
         ]), status: 200, now: start)
-        #expect(reply == .success(GoogleCalendar.Tokens(accessToken: "ya29", expiresAt: start.addingTimeInterval(3599),
-                                                        refreshToken: "1//0g", email: "me@example.com")))
+        #expect(reply == .success(GoogleCalendar.Tokens(
+            accessToken: "ya29", expiresAt: start.addingTimeInterval(3599), refreshToken: "1//0g",
+            scopes: ["https://www.googleapis.com/auth/calendar.events.owned", "openid"])))
+        let unticked = GoogleCalendar.tokens(from: json(["access_token": "ya29", "expires_in": 3599, "scope": "openid"]),
+                                             status: 200, now: start)
+        #expect((try? unticked.get())?.scopes.contains("https://www.googleapis.com/auth/calendar.events.owned") == false)
     }
 
     @Test("a revoked refresh token ends the sign-in; other token errors are shown")

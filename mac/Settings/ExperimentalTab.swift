@@ -16,8 +16,8 @@ struct ExperimentalTab: View {
                 if export.connecting {
                     Hint("Waiting for the browser…", metrics: metrics)
                     Button("Cancel") { export.cancelConnect() }
-                } else if let account = export.account {
-                    Hint(account, metrics: metrics)
+                } else if export.connected {
+                    Hint("Connected", metrics: metrics)
                     Button("Disconnect") { Task { await export.disconnect() } }
                 } else {
                     Button("Connect…") { export.connect() }
@@ -39,7 +39,7 @@ struct ExperimentalTab: View {
                 // Where the next work interval will go.
                 Task { await export.sendTest(number: timer.state.completedToday + 1) }
             }
-            .disabled(export.status == .sending || export.connecting || export.account == nil)
+            .disabled(export.status == .sending || export.connecting || !export.connected)
 
             Hint("Each work interval of the day takes the next hour in your primary calendar, from \(export.firstEventHour):00. "
                  + "On connecting, Google says the app isn't verified: choose Advanced → Go to Pomodoro.", metrics: metrics)

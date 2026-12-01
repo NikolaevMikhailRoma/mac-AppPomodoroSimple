@@ -134,7 +134,7 @@
   },
 
   "googleCalendar": {
-    "scopes": ["openid", "email", "https://www.googleapis.com/auth/calendar.events.owned"],
+    "scopes": ["https://www.googleapis.com/auth/calendar.events.owned"],
     "requestTimeoutSeconds": 30,
     "signInTimeoutSeconds": 300,
     "title": "Pomodoro",

@@ -23,7 +23,7 @@ final class CalendarExport {
     private(set) var status = Status.idle
     /// The browser's Google sign-in is open.
     private(set) var connecting = false
-    var account: String? { auth.account }
+    var connected: Bool { auth.connected }
     var firstEventHour: Int { config.firstEventHour }
 
     @ObservationIgnored private let config: GoogleCalendarConfig

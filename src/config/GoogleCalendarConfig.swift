@@ -4,8 +4,8 @@ import PomodoroCore
 /// The Mac's experimental Google Calendar export. The app's OAuth client is not
 /// here: it is the gitignored `mac/Resources/google-client.json` (docs/DEBUG.md).
 public struct GoogleCalendarConfig: Codable, Equatable, Sendable {
-    /// Events in the calendars the user owns, and the account's address for the settings.
-    public var scopes = ["openid", "email", "https://www.googleapis.com/auth/calendar.events.owned"]
+    /// Events in the calendars the user owns: Google has nothing narrower that reaches the primary calendar.
+    public var scopes = ["https://www.googleapis.com/auth/calendar.events.owned"]
     /// A request to Google still going after this fails.
     public var requestTimeoutSeconds = 30.0
     /// The app stops waiting for the browser's sign-in after this.
