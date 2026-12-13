@@ -142,6 +142,8 @@ public enum GoogleCalendar {
             "start": ["dateTime": format.string(from: interval.start)],
             "end": ["dateTime": format.string(from: interval.end)],
             "colorId": color.colorId,
+            // Without this Google adds the calendar's default notifications.
+            "reminders": ["useDefault": false],
         ]
         var request = URLRequest(url: eventsEndpoint)
         request.httpMethod = "POST"

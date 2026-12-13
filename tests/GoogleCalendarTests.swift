@@ -95,6 +95,7 @@ struct GoogleCalendarTests {
         #expect((event["start"] as? [String: String])?["dateTime"] == "2026-11-13T13:00:00+07:00")
         #expect((event["end"] as? [String: String])?["dateTime"] == "2026-11-13T14:00:00+07:00")
         #expect(event["colorId"] as? String == "2")
+        #expect(event["reminders"] as? [String: Bool] == ["useDefault": false])
     }
 
     @Test("colour ids follow the API's numbering")
