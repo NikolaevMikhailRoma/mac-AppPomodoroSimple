@@ -90,7 +90,7 @@ Everything builds on a Mac, from the terminal:
 git clone https://github.com/NikolaevMikhailRoma/mac-AppPomodoroSimple.git
 cd mac-AppPomodoroSimple
 ./build.sh                    # all three apps, or one: ./build.sh mac | android | ios
-./install.sh mac              # builds Pomodoro.app here and starts it
+./install.sh mac              # builds Pomodoro.app, puts it in Applications and starts it
 ./install.sh android <name>   # builds Pomodoro.apk here and installs it on that phone
 ./install.sh ios <name>       # builds the iPhone app and installs it on that iPhone
 ```

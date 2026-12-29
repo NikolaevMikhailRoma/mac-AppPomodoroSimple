@@ -1,7 +1,7 @@
 #!/bin/bash
 # Build an app and put it on a device named on the command line. Without a
 # name the script lists the devices it sees and installs nothing.
-#   ./install.sh mac                this Mac: quits Pomodoro, rebuilds Pomodoro.app here, starts it
+#   ./install.sh mac                this Mac: builds Pomodoro.app, puts it in Applications, starts it
 #   ./install.sh android <name>     a phone adb sees (Wireless debugging connected), by part of its model or serial
 #   ./install.sh ios <name>         an iPhone paired with this Mac, by part of its name
 set -euo pipefail
@@ -23,9 +23,13 @@ pick() {
 
 case "${1:-}" in
 mac)
-    pkill -x Pomodoro || true
     ./build.sh mac
-    open Pomodoro.app
+    pkill -x Pomodoro || true
+    # A new copy quits at once while the old one still runs.
+    while pgrep -x Pomodoro >/dev/null; do sleep 0.2; done
+    rm -rf /Applications/Pomodoro.app
+    mv Pomodoro.app /Applications/
+    open /Applications/Pomodoro.app
     ;;
 android)
     if [ -f ~/AndroidDev/env.sh ]; then . ~/AndroidDev/env.sh; fi
