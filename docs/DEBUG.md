@@ -23,7 +23,7 @@ The timer state holds the counters: `completedToday` (Today) and `sinceLongBreak
 
 | What | Where |
 |---|---|
-| Settings, paired phones | `~/Library/Preferences/com.nikolaev.pomodoro.plist`: `Settings`, `SyncDevices`, `SyncMacId`, `CalendarExport` (Experimental tab), `GoogleConnected` |
+| Settings, paired phones | `~/Library/Preferences/com.nikolaev.pomodoro.plist`: `Settings`, `SyncDevices`, `SyncMacId`, `CalendarExport` (Experimental tab), `GoogleConnected`, `HotKeyEnabled` |
 | Phones' keys | login Keychain: service `com.nikolaev.pomodoro.sync`, account = the phone's id |
 | Google sign-in (refresh token) | login Keychain: service `com.nikolaev.pomodoro.google`, account `refresh-token` |
 | Timer and counters | memory only: a restart starts from zero, unless a paired phone sends its state |

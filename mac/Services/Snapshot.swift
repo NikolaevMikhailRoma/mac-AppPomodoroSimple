@@ -57,6 +57,7 @@ enum Snapshot {
             timer: timer(config),
             loginItem: LoginItem(),
             config: config,
+            hotKey: HotKey(defaults: defaults),
             calendar: CalendarExport(config: config.googleCalendar, defaults: defaults),
             sync: SyncServer(devices: PairedDevices(defaults: defaults)),
             tab: tab

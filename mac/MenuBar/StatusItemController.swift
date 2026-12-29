@@ -9,15 +9,18 @@ final class StatusItemController: NSObject {
     private let item: NSStatusItem
     private let popover = NSPopover()
     private let timer: PomodoroTimer
+    private let hotKey: HotKey
     private let config: AppConfig
     private let openSettings: () -> Void
 
     init(
         timer: PomodoroTimer,
+        hotKey: HotKey,
         config: AppConfig,
         openSettings: @escaping () -> Void
     ) {
         self.timer = timer
+        self.hotKey = hotKey
         self.config = config
         self.openSettings = openSettings
         self.item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
@@ -114,7 +117,15 @@ final class StatusItemController: NSObject {
         popover.performClose(nil)
 
         let menu = NSMenu()
-        menu.addItem(menuItem(timer.skipTitle, #selector(skipInterval)))
+        let toggle = menuItem(timer.isRunning ? "Pause" : "Start", #selector(toggleTimer))
+        let skip = menuItem(timer.skipTitle, #selector(skipInterval))
+        if hotKey.enabled, hotKey.problem == nil {
+            // Not key equivalents: with the menu open those would fire along with the global shortcut.
+            toggle.badge = NSMenuItemBadge(string: HotKey.once)
+            skip.badge = NSMenuItemBadge(string: HotKey.twice)
+        }
+        menu.addItem(toggle)
+        menu.addItem(skip)
         menu.addItem(.separator())
         menu.addItem(menuItem("Settings…", #selector(showSettings)))
         menu.addItem(menuItem("Quit Pomodoro", #selector(quit)))
@@ -132,6 +143,7 @@ final class StatusItemController: NSObject {
         return entry
     }
 
+    @objc private func toggleTimer() { timer.toggle() }
     @objc private func skipInterval() { timer.skip() }
     @objc private func showSettings() { openSettings() }
     @objc private func quit() { NSApp.terminate(nil) }

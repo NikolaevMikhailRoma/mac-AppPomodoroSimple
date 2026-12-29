@@ -3,7 +3,7 @@ import Foundation
 /// The settings window: the box, the tab bar and the grid of form rows.
 public struct SettingsWindowConfig: Codable, Equatable, Sendable {
     public var width = 540.0
-    public var height = 500.0
+    public var height = 560.0
     /// The box's inset from the window edges.
     public var boxMargin = 20.0
     /// The content's inset inside the box.

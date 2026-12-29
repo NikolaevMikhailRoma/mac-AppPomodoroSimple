@@ -127,6 +127,19 @@ These work but need setting up, and may change or go away. All of them are in **
   <img src="assets/settings-experimental.png" width="270" alt="Experimental: Google Calendar and devices">
 </p>
 
+## Keyboard shortcut (Mac)
+
+**Settings → Experimental → Control the timer from any app with ⌃⌥P**. Hold Control and Option, then:
+
+| Press | Work | Break |
+|---|---|---|
+| **P** | start or pause | start or pause |
+| **P P**, quickly | finish the interval and count it | skip the break |
+
+- With auto-start off, a third P starts the next interval: **P P P** on a break goes straight back to work.
+- It needs no Accessibility permission and works in any keyboard layout. While it is on, other apps don't get ⌃⌥P.
+- The menu bar icon's right-click menu has the same two actions and shows the shortcuts.
+
 ## Google Calendar (Mac)
 
 **Settings → Experimental → Add work intervals to Google Calendar**: when a work interval ends, ran out or finished early,

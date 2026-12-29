@@ -12,6 +12,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var settingsWindow: SettingsWindowController?
     private var sync: SyncServer!
     private var calendar: CalendarExport!
+    private var hotKey: HotKey!
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         timer = PomodoroTimer(intervals: config.intervals, dial: config.dial.dial,
@@ -19,6 +20,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         Theme.applyAppearance(timer.settings.general.appearance)
         calendar = CalendarExport(config: config.googleCalendar, defaults: .standard)
         timer.onWorkFinished = { [weak self] number in self?.calendar.workFinished(number: number) }
+        hotKey = HotKey(defaults: .standard)
+        hotKey.onPress = { [weak self] in self?.timer.toggle() }
+        hotKey.onDoublePress = { [weak self] in self?.timer.skip() }
         sync = SyncServer(devices: PairedDevices())
         sync.currentState = { [weak self] in self?.timer.state }
         sync.onState = { [weak self] state in self?.timer.receive(state) }
@@ -40,6 +44,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         #endif
         statusItem = StatusItemController(
             timer: timer,
+            hotKey: hotKey,
             config: config,
             openSettings: { [weak self] in self?.showSettings() }
         )
@@ -48,7 +53,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func showSettings() {
         if settingsWindow == nil {
             settingsWindow = SettingsWindowController(timer: timer, loginItem: loginItem, config: config,
-                                                      calendar: calendar, sync: sync) {
+                                                      hotKey: hotKey, calendar: calendar, sync: sync) {
                 // After the close has run: the window is still in use until then.
                 DispatchQueue.main.async { [weak self] in self?.settingsWindow = nil }
             }

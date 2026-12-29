@@ -11,8 +11,8 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
     private weak var sync: SyncServer?
     private let onClose: () -> Void
 
-    init(timer: PomodoroTimer, loginItem: LoginItem, config: AppConfig, calendar: CalendarExport, sync: SyncServer,
-         tab: SettingsTab = .general, onClose: @escaping () -> Void = {}) {
+    init(timer: PomodoroTimer, loginItem: LoginItem, config: AppConfig, hotKey: HotKey, calendar: CalendarExport,
+         sync: SyncServer, tab: SettingsTab = .general, onClose: @escaping () -> Void = {}) {
         self.loginItem = loginItem
         self.sync = sync
         self.onClose = onClose
@@ -36,7 +36,7 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
             } soundNotes: {
                 EmptyView()
             } experimental: {
-                ExperimentalTab(calendar: calendar, sync: sync, timer: timer, metrics: metrics)
+                ExperimentalTab(hotKey: hotKey, calendar: calendar, sync: sync, timer: timer, metrics: metrics)
             }
             .frame(width: metrics.width, height: metrics.height)
         )

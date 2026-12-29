@@ -4,6 +4,10 @@ All notable changes, newest first. The format follows [Keep a Changelog](https:/
 
 ## [Unreleased]
 
+### Added
+- Mac, experimental: **⌃⌥P** controls the timer from any app: once starts or pauses, twice finishes work or skips a break. Off until turned on in **Settings → Experimental**.
+- Mac: Start / Pause in the menu bar icon's right-click menu.
+
 ### Changed
 - Pairing with a phone or a Mac moved from **Settings → Devices** to **Settings → Experimental**, on the Mac, iPhone and Android.
 - Mac: the settings window is taller.
