@@ -9,7 +9,7 @@
 [![Release](https://img.shields.io/github/v/release/NikolaevMikhailRoma/mac-AppPomodoroSimple)](https://github.com/NikolaevMikhailRoma/mac-AppPomodoroSimple/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/NikolaevMikhailRoma/mac-AppPomodoroSimple/total)](https://github.com/NikolaevMikhailRoma/mac-AppPomodoroSimple/releases)
 
-A minimal pomodoro timer for the Mac menu bar, Android and iPhone (the Mac app is 1.4 MB). Each app works on its own.
+A minimal pomodoro timer for the Mac menu bar, Android and iPhone (the Mac app is 1.5 MB). Each app works on its own.
 
 <p><img src="docs/mac-timer.gif" width="255" alt="Pomodoro timer in the Mac menu bar"></p>
 
@@ -129,16 +129,10 @@ These work but need setting up, and may change or go away. All of them are in **
 
 ## Keyboard shortcut (Mac)
 
-**Settings → Experimental → Control the timer from any app with ⌃⌥P**. Hold Control and Option, then:
+**⌃⌥P** works in any app:
 
-| Press | Work | Break |
-|---|---|---|
-| **P** | start or pause | start or pause |
-| **P P**, quickly | finish the interval and count it | skip the break |
-
-- With auto-start off, a third P starts the next interval: **P P P** on a break goes straight back to work.
-- It needs no Accessibility permission and works in any keyboard layout. While it is on, other apps don't get ⌃⌥P.
-- The menu bar icon's right-click menu has the same two actions and shows the shortcuts.
+- **P**: start or pause.
+- **P P**, quickly: finish work or skip a break.
 
 ## Google Calendar (Mac)
 
@@ -177,6 +171,7 @@ notifications stay each device's own.
 
 What changed in each version: [CHANGELOG.md](CHANGELOG.md).
 
+- **0.5.0** — Mac: ⌃⌥P controls the timer from any app (experimental).
 - **0.4.0** — Mac: work intervals to Google Calendar (experimental); the volume slider plays its sound every time it is let go.
 - **0.3.1** — the phones' settings look like the Mac's; smaller and lighter Mac and iPhone apps; `build.sh` and `install.sh`.
 - **0.3.0** — experimental iPhone app, sync between the Mac and the phones.

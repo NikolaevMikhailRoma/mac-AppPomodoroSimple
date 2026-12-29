@@ -4,14 +4,9 @@ All notable changes, newest first. The format follows [Keep a Changelog](https:/
 
 ## [Unreleased]
 
-### Added
-- Mac, experimental: **⌃⌥P** controls the timer from any app: once starts or pauses, twice finishes work or skips a break. Off until turned on in **Settings → Experimental**.
-- Mac: Start / Pause in the menu bar icon's right-click menu.
+## [0.5.0] — 2026-12-29
 
-### Changed
-- Pairing with a phone or a Mac moved from **Settings → Devices** to **Settings → Experimental**, on the Mac, iPhone and Android.
-- Mac: the settings window is taller.
-- Mac: events added to Google Calendar have no notifications.
+- Mac, experimental: **⌃⌥P** controls the timer from any app. Devices moved to **Settings → Experimental**. Calendar events come without Google notifications (they were annoying).
 
 ## [0.4.0] — 2026-12-01
 
@@ -74,7 +69,8 @@ The macOS app is unchanged apart from the version number.
 ### Added
 - First release: menu bar timer with a popover ring, work and break intervals, settings window.
 
-[Unreleased]: https://github.com/NikolaevMikhailRoma/mac-AppPomodoroSimple/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/NikolaevMikhailRoma/mac-AppPomodoroSimple/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/NikolaevMikhailRoma/mac-AppPomodoroSimple/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/NikolaevMikhailRoma/mac-AppPomodoroSimple/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/NikolaevMikhailRoma/mac-AppPomodoroSimple/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/NikolaevMikhailRoma/mac-AppPomodoroSimple/compare/v0.2.0...v0.3.0
