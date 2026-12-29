@@ -71,7 +71,7 @@
 
   "settingsWindow": {
     "width": 540,
-    "height": 400,
+    "height": 500,
     "boxMargin": 20,
     "boxPadding": 24,
     "contentTop": 24,

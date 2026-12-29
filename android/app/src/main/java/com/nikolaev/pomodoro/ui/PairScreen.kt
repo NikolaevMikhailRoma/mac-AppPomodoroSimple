@@ -79,7 +79,7 @@ fun PairScreen(onLink: (PairLink) -> Unit, onBack: () -> Unit) {
         TitleBar("Pair with Mac", onBack)
         Column(Modifier.padding(horizontal = Design.phone["margin"].dp)) {
             Text(
-                "On the Mac: Pomodoro → Settings → Devices → Pair a Phone. Then point the camera at the code.",
+                "On the Mac: Pomodoro → Settings → Experimental → Pair a Phone. Then point the camera at the code.",
                 style = label,
                 modifier = Modifier.padding(vertical = 16.dp),
             )

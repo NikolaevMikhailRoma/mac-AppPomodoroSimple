@@ -31,7 +31,7 @@ final class SyncServer {
     private(set) var pairing: Pairing?
     /// Ids of the phones connected right now.
     private(set) var connected: Set<String> = []
-    /// Why the Mac cannot listen, for the Devices tab.
+    /// Why the Mac cannot listen, for the Experimental tab.
     private(set) var problem: String?
 
     /// The timer's state, sent to a phone as soon as it connects.

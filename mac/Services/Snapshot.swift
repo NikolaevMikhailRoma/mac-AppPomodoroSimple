@@ -52,11 +52,13 @@ enum Snapshot {
 
     private static func renderSettingsWindow(tab: SettingsTab, to path: String) -> Bool {
         let config = AppConfig.load()
+        let defaults = UserDefaults(suiteName: "PomodoroSnapshot")!
         let controller = SettingsWindowController(
             timer: timer(config),
             loginItem: LoginItem(),
             config: config,
-            calendar: CalendarExport(config: config.googleCalendar, defaults: UserDefaults(suiteName: "PomodoroSnapshot")!),
+            calendar: CalendarExport(config: config.googleCalendar, defaults: defaults),
+            sync: SyncServer(devices: PairedDevices(defaults: defaults)),
             tab: tab
         )
 

@@ -19,7 +19,7 @@ below; the Swift and the Kotlin tests both check them.
 
 ## Pairing QR
 
-The Mac shows it under Settings → Devices → Pair a phone. The phone reads it
+The Mac shows it under Settings → Experimental → Pair a phone. The phone reads it
 with the scanner inside the app; the link is never opened by the system.
 
 ```

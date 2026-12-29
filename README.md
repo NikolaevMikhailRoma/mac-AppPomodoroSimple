@@ -9,7 +9,7 @@
 [![Release](https://img.shields.io/github/v/release/NikolaevMikhailRoma/mac-AppPomodoroSimple)](https://github.com/NikolaevMikhailRoma/mac-AppPomodoroSimple/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/NikolaevMikhailRoma/mac-AppPomodoroSimple/total)](https://github.com/NikolaevMikhailRoma/mac-AppPomodoroSimple/releases)
 
-A minimal pomodoro timer for the Mac menu bar, Android and iPhone (the Mac app is 1.4 MB). Each app works on its own, and they can be paired.
+A minimal pomodoro timer for the Mac menu bar, Android and iPhone (the Mac app is 1.4 MB). Each app works on its own.
 
 <p><img src="docs/mac-timer.gif" width="255" alt="Pomodoro timer in the Mac menu bar"></p>
 
@@ -21,8 +21,7 @@ to type it.
 - The ▷| button finishes work early and counts it — handy when you
 forgot to start the timer — or skips a break. 
 - The ⊗ button stops the timer and puts the interval back to its full length.
-- Settings: general, interval lengths, the sound and notification, linked devices.
-- Mac, experimental: each finished work interval becomes an event in your Google Calendar.
+- Settings: general, interval lengths, the sound and notification, and [experiments](#experiments).
 
 ## macOS
 
@@ -35,7 +34,6 @@ appearance. Tested by Macbook Pro M1 Max.
   <img src="assets/settings-general.png" width="270" alt="General">
   <img src="assets/settings-intervals.png" width="270" alt="Intervals">
   <img src="assets/settings-sounds.png" width="270" alt="Notifications & Sounds">
-  <img src="assets/settings-experimental.png" width="270" alt="Experimental: Google Calendar">
 </p>
 
 ## Android
@@ -55,39 +53,6 @@ The same timer on iOS 17 and newer. Tested on an iPhone 12 mini with iOS 26.2.
   <img src="assets/iphone-timer.png" width="270" alt="iPhone timer">
   <img src="assets/iphone-settings.png" width="270" alt="iPhone settings">
 </p>
-
-## Sync (experimental)
-
-After sync, the Mac and the phones keep one timer: start, pause or drag the ring on one, and the others follow. Interval lengths are shared too; sounds and
-notifications stay each device's own.
-
-- Pair once: on the Mac, **Settings → Devices → Pair a Phone…** shows a QR code;
-  on the phone, **Settings → Devices → Pair with Mac** and point the camera at it.
-- The phones talk to the Mac directly over your Wi-Fi: no servers, no accounts. Everything
-  is encrypted with a key made at pairing, kept in the Keychain (Mac, iPhone) or
-  under an Android Keystore key.
-- A phone syncs while its app is on screen, and for a moment when you press
-  pause in the notification shade (Android) or on the Lock Screen (iPhone).
-  Android also checks with the Mac before ringing at the end of an interval;
-  an iPhone with the app closed does not, so a pause on the Mac does not stop
-  its ring.
-
-## Google Calendar (experimental, Mac)
-
-**Settings → Experimental → Add work intervals to Google Calendar**: when a work interval ends, ran out or finished early,
-the Mac adds an event to your primary Google Calendar under your title and colour. The day's work intervals go back to
-back from 12:00, an hour each, whenever they were done: the first is 12:00–13:00, the third 14:00–15:00. The count is
-the day's counter, so intervals done on a phone keep their hours empty. The start hour and length are `googleCalendar`
-in `config.json`.
-
-- **Connect…** opens Google's sign-in in the browser. Google warns that the app isn't verified: choose
-  **Advanced → Go to Pomodoro**. The app asks only for the events in the calendars you own, and only adds them.
-  Until Google verifies the app, at most 100 accounts can connect.
-- The sign-in stays in the Mac's Keychain; **Disconnect** revokes it at Google and deletes it. See [PRIVACY.md](PRIVACY.md).
-- **Send Test Event** adds a real event in the hour the next work interval will take.
-- Only intervals that end on the Mac count: one finished early on a phone does not.
-- Building it yourself: the app takes the OAuth client of a Google Cloud project from `mac/Resources/google-client.json`
-  ([docs/DEBUG.md](docs/DEBUG.md)).
 
 # Run the app
 
@@ -153,6 +118,47 @@ saves screenshots). The timer and the sync protocol are also checked against sha
 test vectors in [`docs/`](docs/), run by both.
 
 Sizes, memory and where each app keeps its settings, counters and keys: [docs/DEBUG.md](docs/DEBUG.md).
+
+# Experiments
+
+These work but need setting up, and may change or go away. All of them are in **Settings → Experimental** and off until you turn them on.
+
+<p>
+  <img src="assets/settings-experimental.png" width="270" alt="Experimental: Google Calendar and devices">
+</p>
+
+## Google Calendar (Mac)
+
+**Settings → Experimental → Add work intervals to Google Calendar**: when a work interval ends, ran out or finished early,
+the Mac adds an event to your primary Google Calendar under your title and colour. The day's work intervals go back to
+back from 12:00, an hour each, whenever they were done: the first is 12:00–13:00, the third 14:00–15:00. The count is
+the day's counter, so intervals done on a phone keep their hours empty. The start hour and length are `googleCalendar`
+in `config.json`.
+
+- **Connect…** opens Google's sign-in in the browser. Google warns that the app isn't verified: choose
+  **Advanced → Go to Pomodoro**. The app asks only for the events in the calendars you own, and only adds them.
+  Until Google verifies the app, at most 100 accounts can connect.
+- The sign-in stays in the Mac's Keychain; **Disconnect** revokes it at Google and deletes it. See [PRIVACY.md](PRIVACY.md).
+- **Send Test Event** adds a real event in the hour the next work interval will take.
+- Only intervals that end on the Mac count: one finished early on a phone does not.
+- Building it yourself: the app takes the OAuth client of a Google Cloud project from `mac/Resources/google-client.json`
+  ([docs/DEBUG.md](docs/DEBUG.md)).
+
+## Sync with phones
+
+After sync, the Mac and the phones keep one timer: start, pause or drag the ring on one, and the others follow. Interval lengths are shared too; sounds and
+notifications stay each device's own.
+
+- Pair once: on the Mac, **Settings → Experimental → Pair a Phone…** shows a QR code;
+  on the phone, **Settings → Experimental → Pair with Mac** and point the camera at it.
+- The phones talk to the Mac directly over your Wi-Fi: no servers, no accounts. Everything
+  is encrypted with a key made at pairing, kept in the Keychain (Mac, iPhone) or
+  under an Android Keystore key.
+- A phone syncs while its app is on screen, and for a moment when you press
+  pause in the notification shade (Android) or on the Lock Screen (iPhone).
+  Android also checks with the Mac before ringing at the end of an interval;
+  an iPhone with the app closed does not, so a pause on the Mac does not stop
+  its ring.
 
 # Version history
 

@@ -5,7 +5,7 @@ import PomodoroConfig
 import PomodoroUI
 
 /// Paired phones, and the QR that pairs a new one (docs/SYNC.md).
-struct DevicesTab: View {
+struct DevicesSection: View {
     let sync: SyncServer
     let metrics: SettingsWindowConfig
 
@@ -48,7 +48,7 @@ struct DevicesTab: View {
             QRCode(text: pairing.link.link)
                 .frame(width: Self.qrSize, height: Self.qrSize)
             VStack(alignment: .leading, spacing: metrics.rowSpacing) {
-                Text("On the phone, open Pomodoro → Settings → Devices → Pair with Mac and point the camera here.")
+                Text("On the phone, open Pomodoro → Settings → Experimental → Pair with Mac and point the camera here.")
                     .font(.system(size: metrics.labelSize))
                     .foregroundStyle(Color(hex: metrics.labelColor))
                     .fixedSize(horizontal: false, vertical: true)

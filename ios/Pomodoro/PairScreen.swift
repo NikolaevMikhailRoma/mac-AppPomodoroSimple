@@ -16,7 +16,7 @@ struct PairScreen: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("On the Mac: Pomodoro → Settings → Devices → Pair a Phone. Then point the camera at the code.")
+            Text("On the Mac: Pomodoro → Settings → Experimental → Pair a Phone. Then point the camera at the code.")
             ZStack {
                 Color(hex: metrics.boxBackground)
                 if access == .authorized {

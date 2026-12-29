@@ -117,7 +117,7 @@ private enum class Tab(val title: String) {
     GENERAL("General"),
     INTERVALS("Intervals"),
     SOUNDS("Sounds"),
-    DEVICES("Devices"),
+    EXPERIMENTAL("Experimental"),
 }
 
 /** The settings window: tabs across the top edge of a box, form rows inside, as on the Mac and the iPhone. */
@@ -170,7 +170,10 @@ fun SettingsScreen(
                         }
                         Tab.INTERVALS -> IntervalsTab(settings, timer, update)
                         Tab.SOUNDS -> SoundsTab(settings, timer.sound, update) { blocked(settings.sound.notificationsEnabled) }
-                        Tab.DEVICES -> DevicesTab(sync, onPair)
+                        Tab.EXPERIMENTAL -> {
+                            SectionHeader("Devices")
+                            DevicesSection(sync, onPair)
+                        }
                     }
                 }
                 TabBar(tab, Modifier.align(Alignment.TopCenter)) { tab = it }
@@ -286,9 +289,9 @@ private fun SoundsTab(s: Settings, player: SoundPlayer, update: (Settings) -> Un
     notes()
 }
 
-/** Like the Mac's Devices tab: the paired Mac in a row, with its state and Forget. */
+/** Like the Mac's Devices section: the paired Mac in a row, with its state and Forget. */
 @Composable
-private fun DevicesTab(sync: SyncClient, onPair: () -> Unit) {
+private fun DevicesSection(sync: SyncClient, onPair: () -> Unit) {
     val status by sync.status.collectAsStateWithLifecycle()
     if (sync.isPaired) {
         FormRow(sync.pairedTitle) {

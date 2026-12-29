@@ -44,7 +44,7 @@ final class PomodoroUITests: XCTestCase {
 
         app.buttons["Stop and reset"].tap()
         app.buttons["Settings"].tap()
-        for tab in ["General", "Intervals", "Sounds", "Devices"] {
+        for tab in ["General", "Intervals", "Sounds", "Experimental"] {
             app.buttons[tab].tap()
             shot("5-settings-\(tab.lowercased())")
         }

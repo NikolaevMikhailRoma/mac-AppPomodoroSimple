@@ -35,10 +35,9 @@ struct SettingsScreen: View {
             Hint("With the app closed, the sound comes with the notification, at the phone's volume.", metrics: metrics)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.vertical, metrics.rowSpacing)
-        } devices: {
-            devices
         } experimental: {
-            EmptyView()
+            SectionHeader("Devices", metrics: metrics)
+            devices
         }
         .navigationTitle("Settings")
         .navigationBarTitleDisplayMode(.inline)
@@ -53,7 +52,7 @@ struct SettingsScreen: View {
         }
     }
 
-    /// Like the Mac's Devices tab: the paired Mac in a row, with its state and Forget.
+    /// Like the Mac's Devices section: the paired Mac in a row, with its state and Forget.
     @ViewBuilder private var devices: some View {
         VStack(spacing: 0) {
             if sync.isPaired {

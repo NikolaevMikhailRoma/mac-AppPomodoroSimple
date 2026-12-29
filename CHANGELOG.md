@@ -5,6 +5,8 @@ All notable changes, newest first. The format follows [Keep a Changelog](https:/
 ## [Unreleased]
 
 ### Changed
+- Pairing with a phone or a Mac moved from **Settings → Devices** to **Settings → Experimental**, on the Mac, iPhone and Android.
+- Mac: the settings window is taller.
 - Mac: events added to Google Calendar have no notifications.
 
 ## [0.4.0] — 2026-12-01
